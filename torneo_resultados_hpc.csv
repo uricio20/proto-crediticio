@@ -1,0 +1,6 @@
+Algoritmo,Arquitectura,AUC_ROC,Recall,Precision,F1_Score,Tiempo_Train_s,Tiempo_Inf_s,Throughput_reg_s,RAM_Pico_MB,Speedup_vs_Seq,Eficiencia_Paralela_pct
+Logistic Regression (Baseline),1 hilo,0.8645,0.3916,0.6553,0.4902,0.821,0.0075,2444164,30.62,9.29,100.0
+Random Forest (Secuencial),1 hilo,0.8844,0.4039,0.6556,0.4999,7.627,0.2229,81839,4.54,1.0,100.0
+Random Forest (HPC Paralelo),8 hilos,0.8844,0.4039,0.6556,0.4999,2.532,0.139,131269,29.47,3.01,37.6
+Extra Trees (HPC Paralelo),8 hilos,0.8713,0.3575,0.6577,0.4632,3.131,0.1236,147554,20.16,2.44,30.5
+HistGradientBoosting (HPC),8 hilos,0.889,0.4313,0.6545,0.52,5.544,0.0772,236330,74.7,1.38,17.2

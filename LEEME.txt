@@ -1,0 +1,16 @@
+SUBIR ESTOS ARCHIVOS AL REPO proto-crediticio
+
+Reemplaza:
+- dashboard.py
+
+Sube:
+- index.html
+- requirements.txt
+- .python-version
+- base_contextual_credito_vivienda_2022_2025.xlsx
+- torneo_resultados_hpc.csv
+- carpeta optimizacion_umbral_contexto completa
+
+Tu alcaldias_cdmx.geojson ya está en GitHub, déjalo como está.
+
+El modelo está comprimido con joblib y conserva el mismo nombre esperado por el código.

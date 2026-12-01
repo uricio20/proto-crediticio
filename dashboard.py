@@ -4,6 +4,7 @@
 # ============================================================
 
 from pathlib import Path
+import os
 import json
 import re
 import unicodedata
@@ -13,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from dash import Dash, html, dcc, Input, Output
+from flask import Flask, send_from_directory
 import plotly.express as px
 import plotly.graph_objects as go
 
@@ -865,7 +867,22 @@ else:
 # 9. APP / COMPONENTES
 # ============================================================
 
-app = Dash(__name__)
+server = Flask(__name__)
+
+@server.route("/")
+def portal_inicio():
+    return send_from_directory(BASE_DIR, "index.html")
+
+@server.route("/health")
+def health():
+    return {"status": "ok"}, 200
+
+app = Dash(
+    __name__,
+    server=server,
+    url_base_pathname="/dash/",
+    suppress_callback_exceptions=True,
+)
 app.title = "Vulnerabilidad Socioeconómica"
 
 
@@ -1994,4 +2011,5 @@ def actualizar_mapa(municipio, organismo, tipo, modalidad):
 # ============================================================
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    puerto = int(os.environ.get("PORT", "8050"))
+    app.run(host="0.0.0.0", port=puerto, debug=False)
