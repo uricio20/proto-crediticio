@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portal del prototipo de vulnerabilidad socioeconómica y contexto crediticio en CDMX.">
+<title>PROTO | Vulnerabilidad Socioeconómica CDMX</title>
+<style>
+:root{
+  --bg:#0d201a;--bg2:#132b23;--card:#1b382f;--card2:#24473b;--border:#456b5b;
+  --text:#f7fbf8;--muted:#b7c9bf;--primary:#b7e38f;--primary2:#d6f0b4;
+  --green:#9ddc78;--amber:#d9cf82;--red:#e19a91;--blue:#8cc6b0
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(13,32,26,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(148,163,184,.12)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#b7e38f,#78b99a)}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:#d5e5dc;font-size:.94rem}
+nav a:hover{color:#effbe9}
+.nav-cta{padding:10px 16px;background:var(--primary);border-radius:10px;color:#10251e!important;font-weight:800}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:1.7rem}
+.hero{padding:96px 0 78px;background:radial-gradient(circle at 82% 12%,rgba(183,227,143,.16),transparent 30%),radial-gradient(circle at 16% 26%,rgba(120,185,154,.14),transparent 26%),linear-gradient(180deg,#10281f 0%,#0d201a 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:center;max-width:980px;margin:0 auto}.hero-grid>div:first-child{max-width:900px}
+.eyebrow{color:var(--primary2);font-size:.78rem;font-weight:900;letter-spacing:.18em}
+h1{max-width:820px;margin:14px 0 20px;font-size:clamp(2.6rem,6vw,5rem);line-height:1;letter-spacing:-.045em}
+h2{margin:8px 0 12px;font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.1}
+h3{margin:8px 0}
+.hero-copy,.section-heading p,.card p,.callout p{color:var(--muted)}
+.hero-copy{font-size:1.1rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:11px;font-weight:800}
+.btn.primary{background:var(--primary);color:#10251e}
+.btn.secondary{background:rgba(214,240,180,.06);border:1px solid var(--border);color:#edf7ef}
+.status-row{display:flex;gap:10px;flex-wrap:wrap}
+.status-pill{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:999px;color:#d5e5dc;background:rgba(214,240,180,.04);font-size:.86rem}
+.dot{width:8px;height:8px;border-radius:50%}.green{background:var(--green)}.blue{background:#3b82f6}.amber{background:var(--amber)}
+.hero-card{background:linear-gradient(180deg,rgba(36,71,59,.96),rgba(21,48,39,.98));border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:0 30px 90px rgba(2,12,8,.32)}
+.hero-card-header{display:flex;justify-content:space-between;margin-bottom:20px}.tag{padding:5px 9px;border-radius:8px;background:rgba(183,227,143,.12);border:1px solid rgba(183,227,143,.34);color:#e2f5c8;font-size:.76rem}
+.mini-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini-metrics>div{background:rgba(214,240,180,.045);padding:16px;border:1px solid rgba(148,163,184,.12);border-radius:14px}
+.metric-label{display:block;color:var(--muted);font-size:.8rem}.mini-metrics strong{font-size:1.65rem}
+.hero-chart{display:grid;gap:13px;margin-top:20px}.bar-row{display:grid;grid-template-columns:90px 1fr 54px;align-items:center;gap:10px;font-size:.82rem}
+.bar{height:8px;background:#10251e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b7e38f,#78b99a)}
+.section{padding:82px 0}.section.alt{background:var(--bg2)}
+.section-heading{max-width:800px;margin-bottom:32px}
+.cards{display:grid;gap:18px}.cards.three{grid-template-columns:repeat(3,1fr)}.cards.modules{grid-template-columns:repeat(3,1fr)}
+.card{min-height:185px;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:18px}.icon{font-size:1.8rem;color:var(--primary2)}.module-num{color:var(--primary2);font-weight:900}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.metric-card{padding:20px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.metric-card span,.metric-card small{color:var(--muted);display:block}.metric-card strong{display:block;margin:5px 0;font-size:2rem}
+.comparison{margin-top:20px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border-radius:18px;border:1px solid rgba(183,227,143,.35);background:rgba(183,227,143,.075)}
+.comparison-highlight{min-width:250px;padding:18px;border-radius:15px;background:rgba(255,255,255,.04)}.comparison-highlight span,.comparison-highlight small{display:block;color:var(--muted)}.comparison-highlight strong{display:block;color:#dff3c6;font-size:1.45rem}
+.timeline{display:grid;gap:14px}.step{display:grid;grid-template-columns:58px 1fr;gap:16px;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.step>span{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(183,227,143,.12);color:#dff3c6;font-weight:900}.step h3,.step p{margin:0}.step p{color:var(--muted);margin-top:4px}
+.callout-section{background:linear-gradient(120deg,rgba(183,227,143,.12),rgba(120,185,154,.08))}
+.callout{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px;border:1px solid rgba(183,227,143,.30);background:rgba(21,48,39,.80);border-radius:20px}
+.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.resource{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:14px}.resource span{color:var(--muted);font-size:.9rem}
+.note{margin-top:20px;padding:18px;border-radius:14px;background:rgba(140,198,176,.08);border:1px solid rgba(140,198,176,.28);color:#d7e8de}
+code{color:#dff3c6}
+footer{padding:32px 0;border-top:1px solid var(--border);background:#091710}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}.footer-grid p,.footer-grid span{color:var(--muted);margin:4px 0}.footer-grid b{display:block;margin-top:4px}
+
+.btn.primary:hover,.nav-cta:hover{filter:brightness(1.05);box-shadow:0 8px 24px rgba(183,227,143,.16)}
+.card,.metric-card,.resource,.step,.hero-card,.callout{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover,.metric-card:hover,.resource:hover{transform:translateY(-3px);border-color:#6e9785;box-shadow:0 14px 32px rgba(2,12,8,.18)}
+::selection{background:#b7e38f;color:#10251e}
+@media(max-width:900px){
+  .hero-grid,.comparison,.callout,.footer-grid{grid-template-columns:1fr}
+  .cards.three,.cards.modules,.metrics-grid{grid-template-columns:repeat(2,1fr)}
+  nav{display:none;position:absolute;top:72px;left:20px;right:20px;padding:16px;background:#132b23;border:1px solid var(--border);border-radius:14px;flex-direction:column;align-items:stretch}
+  nav.open{display:flex}.menu-btn{display:block}
+}
+@media(max-width:620px){
+  .container{width:min(100% - 28px,1180px)}
+  .hero{padding-top:64px}
+  .cards.three,.cards.modules,.metrics-grid,.resource-grid,.mini-metrics{grid-template-columns:1fr}
+  h1{font-size:2.6rem}
+}
+
+
+/* =========================================================
+   BOTÓN FLOTANTE DEL CHATBOT
+   ========================================================= */
+.chatbot-float{
+  position:fixed;
+  right:28px;
+  bottom:28px;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:58px;
+  padding:0 20px 0 15px;
+  color:#0d201a;
+  background:linear-gradient(135deg,#d6f0b4,#b7e38f);
+  border:1px solid rgba(214,240,180,.9);
+  border-radius:999px;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 14px 35px rgba(0,0,0,.34),0 0 0 1px rgba(183,227,143,.08);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.chatbot-float:hover{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 28px rgba(183,227,143,.16);
+  filter:brightness(1.04);
+}
+.chatbot-float:focus-visible{
+  outline:3px solid rgba(214,240,180,.55);
+  outline-offset:4px;
+}
+.chatbot-icon-wrap{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  border-radius:50%;
+  background:#173a2e;
+  color:#d6f0b4;
+}
+.chatbot-icon-wrap svg{
+  width:20px;
+  height:20px;
+  display:block;
+}
+.chatbot-copy{
+  display:flex;
+  flex-direction:column;
+  line-height:1.05;
+}
+.chatbot-copy strong{
+  font-size:.94rem;
+}
+.chatbot-copy small{
+  margin-top:4px;
+  color:#365847;
+  font-size:.72rem;
+  font-weight:700;
+}
+.chatbot-pulse{
+  position:absolute;
+  inset:-1px;
+  border:1px solid rgba(183,227,143,.45);
+  border-radius:inherit;
+  pointer-events:none;
+  animation:chatbotPulse 2.6s ease-out infinite;
+}
+@keyframes chatbotPulse{
+  0%{opacity:.7;transform:scale(1)}
+  70%,100%{opacity:0;transform:scale(1.12)}
+}
+@media(max-width:620px){
+  .chatbot-float{
+    right:18px;
+    bottom:18px;
+    width:60px;
+    height:60px;
+    min-height:60px;
+    padding:0;
+    justify-content:center;
+  }
+  .chatbot-icon-wrap{
+    width:42px;
+    height:42px;
+    flex-basis:42px;
+  }
+  .chatbot-copy{display:none}
+}
+
+
+/* =========================================================
+   TORNEO DE ALGORITMOS + HPC
+   ========================================================= */
+.torneo-section{
+  background:
+    radial-gradient(circle at 88% 12%,rgba(183,227,143,.10),transparent 28%),
+    linear-gradient(180deg,#10281f 0%,#0d201a 100%);
+}
+.torneo-highlights{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:22px;
+}
+.torneo-highlight{
+  padding:22px;
+  background:linear-gradient(180deg,rgba(36,71,59,.92),rgba(27,56,47,.92));
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 14px 35px rgba(2,12,8,.14);
+}
+.torneo-highlight h3{
+  margin:7px 0 4px;
+  font-size:1.15rem;
+}
+.torneo-highlight strong{
+  display:block;
+  margin:7px 0;
+  color:var(--primary2);
+  font-size:1.7rem;
+}
+.torneo-highlight p{
+  margin:0;
+  color:var(--muted);
+}
+.torneo-kicker{
+  color:#dff3c6;
+  font-size:.78rem;
+  font-weight:900;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+.torneo-panel,
+.torneo-visual-card,
+.shap-block{
+  background:rgba(27,56,47,.88);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+.torneo-panel{
+  padding:22px;
+  margin-bottom:20px;
+}
+.torneo-panel-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:16px;
+}
+.torneo-panel-head h3{
+  margin-bottom:0;
+  font-size:1.4rem;
+}
+.torneo-chip{
+  white-space:nowrap;
+  padding:8px 12px;
+  border-radius:999px;
+  color:#10251e;
+  background:var(--primary);
+  font-size:.78rem;
+  font-weight:900;
+}
+.table-wrap{
+  overflow-x:auto;
+  border-radius:14px;
+  border:1px solid rgba(183,227,143,.18);
+}
+.torneo-table{
+  width:100%;
+  min-width:880px;
+  border-collapse:collapse;
+}
+.torneo-table th,
+.torneo-table td{
+  padding:13px 14px;
+  text-align:left;
+  border-bottom:1px solid rgba(183,227,143,.10);
+}
+.torneo-table th{
+  color:#dff3c6;
+  background:#173a2e;
+  font-size:.78rem;
+  letter-spacing:.03em;
+}
+.torneo-table td{
+  color:#eaf3ed;
+  font-size:.88rem;
+}
+.torneo-table td:not(:first-child){
+  font-variant-numeric:tabular-nums;
+}
+.torneo-table td small{
+  display:block;
+  margin-top:2px;
+  color:var(--muted);
+}
+.torneo-table tbody tr:hover{
+  background:rgba(183,227,143,.045);
+}
+.torneo-table .winner-row{
+  background:rgba(183,227,143,.09);
+}
+.winner-badge{
+  display:inline-block;
+  margin-left:8px;
+  padding:3px 7px;
+  border-radius:999px;
+  background:var(--primary);
+  color:#10251e;
+  font-size:.66rem;
+  font-weight:900;
+  vertical-align:middle;
+}
+.torneo-visual-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+  align-items:stretch;
+}
+.torneo-visual-card{
+  padding:20px;
+}
+.visual-copy p{
+  color:var(--muted);
+}
+.torneo-image,
+.shap-image{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:14px;
+  background:white;
+  margin-top:14px;
+}
+.insight-list{
+  display:grid;
+  gap:12px;
+  margin-top:18px;
+}
+.insight{
+  display:grid;
+  grid-template-columns:42px 1fr;
+  gap:12px;
+  align-items:start;
+  padding:13px;
+  background:rgba(214,240,180,.045);
+  border:1px solid rgba(183,227,143,.12);
+  border-radius:13px;
+}
+.insight span{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  color:#10251e;
+  background:var(--primary);
+  font-weight:900;
+  font-size:.78rem;
+}
+.insight p{
+  margin:2px 0 0;
+  color:var(--muted);
+}
+.shap-block{
+  display:grid;
+  grid-template-columns:.78fr 1.22fr;
+  gap:24px;
+  align-items:center;
+  margin-top:20px;
+  padding:24px;
+}
+.shap-copy p{
+  color:var(--muted);
+}
+.shap-note{
+  margin-top:16px;
+  padding:14px;
+  border-radius:12px;
+  background:rgba(217,207,130,.08);
+  border:1px solid rgba(217,207,130,.26);
+  color:#e8e5c7;
+  font-size:.88rem;
+}
+.shap-image{
+  margin-top:0;
+}
+@media(max-width:900px){
+  .torneo-highlights,
+  .torneo-visual-grid,
+  .shap-block{
+    grid-template-columns:1fr;
+  }
+  .torneo-panel-head{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+
+/* =========================================================
+   RED NEURONAL
+   ========================================================= */
+.red-neuronal-section{
+  background:
+    radial-gradient(circle at 85% 15%,rgba(183,227,143,.09),transparent 28%),
+    #0f241d;
+}
+.red-neuronal-section .section-heading strong{
+  color:var(--primary2);
+}
+.nn-metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+.nn-metric-card{
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(36,71,59,.96),rgba(27,56,47,.96));
+}
+.nn-label{
+  display:block;
+  color:var(--muted);
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-weight:800;
+}
+.nn-metric-card strong{
+  display:block;
+  margin:6px 0 5px;
+  color:var(--primary2);
+  font-size:2rem;
+}
+.nn-metric-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:.88rem;
+}
+.nn-architecture{
+  margin-bottom:20px;
+  padding:24px;
+  background:rgba(27,56,47,.88);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+.nn-architecture-copy{
+  max-width:740px;
+  margin-bottom:20px;
+}
+.nn-architecture-copy p{
+  color:var(--muted);
+}
+.nn-flow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.nn-node{
+  flex:1;
+  min-width:0;
+  padding:15px 12px;
+  text-align:center;
+  border:1px solid rgba(183,227,143,.18);
+  border-radius:14px;
+  background:#173a2e;
+}
+.nn-node small,
+.nn-node span{
+  display:block;
+}
+.nn-node small{
+  color:var(--muted);
+  font-size:.7rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.nn-node strong{
+  display:block;
+  margin:4px 0;
+  color:var(--primary2);
+  font-size:1.65rem;
+}
+.nn-node span{
+  color:#d7e5dc;
+  font-size:.76rem;
+}
+.nn-output{
+  background:rgba(183,227,143,.11);
+  border-color:rgba(183,227,143,.38);
+}
+.nn-arrow{
+  flex:0 0 auto;
+  color:var(--primary);
+  font-size:1.5rem;
+  font-weight:900;
+}
+.nn-architecture-footer{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.nn-architecture-footer span{
+  padding:8px 11px;
+  border-radius:999px;
+  background:rgba(214,240,180,.055);
+  border:1px solid rgba(183,227,143,.14);
+  color:var(--muted);
+  font-size:.8rem;
+}
+.nn-architecture-footer b{
+  color:#e6f1e9;
+}
+.nn-results-grid{
+  display:grid;
+  grid-template-columns:1.75fr .85fr;
+  gap:20px;
+}
+.nn-visual-card,
+.nn-summary-card{
+  min-width:0;
+  padding:22px;
+  background:rgba(27,56,47,.88);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+.nn-card-head p{
+  color:var(--muted);
+}
+.nn-results-image{
+  display:block;
+  width:100%;
+  height:auto;
+  margin-top:14px;
+  border-radius:14px;
+  background:white;
+}
+.nn-summary-card h3{
+  margin-bottom:20px;
+}
+.nn-help-row{
+  margin-bottom:18px;
+}
+.nn-help-row > div:first-child{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:7px;
+  color:var(--muted);
+  font-size:.88rem;
+}
+.nn-help-row strong{
+  color:var(--primary2);
+}
+.nn-progress{
+  height:9px;
+  overflow:hidden;
+  border-radius:99px;
+  background:#0b1c16;
+}
+.nn-progress i{
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--primary),#83caa0);
+}
+.nn-review{
+  margin-top:24px;
+  padding:16px;
+  border-radius:14px;
+  background:rgba(183,227,143,.07);
+  border:1px solid rgba(183,227,143,.20);
+}
+.nn-review span,
+.nn-review strong,
+.nn-review small{
+  display:block;
+}
+.nn-review span{
+  color:var(--muted);
+  font-size:.8rem;
+}
+.nn-review strong{
+  margin:4px 0;
+  color:var(--primary2);
+  font-size:1.55rem;
+}
+.nn-review small{
+  color:#c7d6cd;
+  line-height:1.4;
+}
+.nn-note{
+  margin-top:14px;
+  padding:14px;
+  border-radius:12px;
+  color:#dce8e0;
+  background:rgba(214,240,180,.045);
+  border:1px solid rgba(183,227,143,.12);
+  font-size:.85rem;
+  line-height:1.5;
+}
+.nn-note code{
+  color:var(--primary2);
+}
+.nn-clarification{
+  margin-top:20px;
+  padding:17px 18px;
+  border-radius:14px;
+  background:rgba(14,165,233,.055);
+  border:1px solid rgba(125,211,252,.18);
+  color:#cbdad2;
+  line-height:1.55;
+}
+.nn-clarification strong{
+  color:#eef6f1;
+}
+@media(max-width:1000px){
+  .nn-metrics{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .nn-results-grid{
+    grid-template-columns:1fr;
+  }
+  .nn-flow{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .nn-node{
+    flex:1 1 160px;
+  }
+}
+@media(max-width:620px){
+  .nn-metrics{
+    grid-template-columns:1fr;
+  }
+  .nn-flow{
+    flex-direction:column;
+  }
+  .nn-arrow{
+    transform:rotate(90deg);
+  }
+  .nn-node{
+    width:100%;
+  }
+}
+
+
+/* =========================================================
+   RED NEURONAL — INTEGRADA AL DISEÑO PROTO
+   ========================================================= */
+
+.nn-story-section{
+  padding:0 !important;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(183,227,143,.08), transparent 28%),
+    var(--bg);
+  color:var(--text);
+}
+
+
+/* ---------- PORTADA ---------- */
+
+.nn-story-hero{
+  padding:78px 0 66px;
+  background:
+    linear-gradient(180deg, rgba(19,43,35,.96), rgba(13,32,26,.98));
+  border-top:1px solid rgba(183,227,143,.08);
+  border-bottom:1px solid rgba(183,227,143,.12);
+}
+
+.nn-story-eyebrow,
+.nn-blue-eyebrow{
+  display:block;
+  margin-bottom:12px;
+  color:var(--primary2);
+  font-size:.78rem;
+  font-weight:900;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.nn-story-hero h2{
+  max-width:980px;
+  margin:0;
+  color:var(--text);
+  font-size:clamp(2.6rem,5vw,4.7rem);
+  line-height:1.03;
+  letter-spacing:-.04em;
+}
+
+.nn-story-hero p{
+  max-width:880px;
+  margin:22px 0 0;
+  color:var(--muted);
+  font-size:1.1rem;
+  line-height:1.6;
+}
+
+
+/* ---------- BLOQUES ---------- */
+
+.nn-light-block,
+.nn-profile-block{
+  padding:72px 0;
+  color:var(--text);
+  background:transparent;
+}
+
+.nn-profile-block{
+  border-top:1px solid rgba(183,227,143,.12);
+}
+
+.nn-light-title{
+  max-width:1100px;
+  margin:0 0 34px;
+  color:var(--text);
+  font-size:clamp(2rem,3.7vw,3.15rem);
+  line-height:1.08;
+  letter-spacing:-.025em;
+}
+
+.nn-profile-title{
+  max-width:1150px;
+}
+
+
+/* ---------- TARJETAS DE APOYO ---------- */
+
+.nn-support-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:22px;
+}
+
+.nn-support-card{
+  position:relative;
+  min-height:170px;
+  padding:28px 26px 25px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(36,71,59,.94),
+      rgba(27,56,47,.94)
+    );
+  box-shadow:0 14px 35px rgba(0,0,0,.12);
+  transition:transform .22s ease,border-color .22s ease;
+}
+
+.nn-support-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--primary);
+}
+
+.nn-support-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:5px;
+}
+
+.nn-support-card.nn-follow::before{
+  background:#78998a;
+}
+
+.nn-support-card.nn-partial::before{
+  background:var(--primary);
+}
+
+.nn-support-card.nn-restructure::before{
+  background:var(--primary2);
+}
+
+.nn-support-card h4{
+  margin:0 0 10px;
+  color:var(--text);
+  font-size:1.45rem;
+}
+
+.nn-support-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:.98rem;
+  line-height:1.5;
+}
+
+.nn-model-explanation{
+  max-width:980px;
+  margin:34px 0 0;
+  padding:17px 18px;
+  color:#d7e5dc;
+  font-size:1rem;
+  line-height:1.55;
+  border:1px solid rgba(183,227,143,.14);
+  border-radius:14px;
+  background:rgba(183,227,143,.045);
+}
+
+
+/* ---------- LEYENDA ---------- */
+
+.nn-legend{
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:-4px 0 30px;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.nn-legend > div{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.nn-legend-color{
+  width:18px;
+  height:18px;
+  border-radius:4px;
+}
+
+.nn-legend-color.seguimiento,
+.nn-stacked-bar .seguimiento{
+  background:#78998a;
+}
+
+.nn-legend-color.parcial,
+.nn-stacked-bar .parcial{
+  background:#9fce78;
+}
+
+.nn-legend-color.reestructura,
+.nn-stacked-bar .reestructura{
+  background:#d6f0b4;
+}
+
+
+/* ---------- BARRAS POR PERFIL ---------- */
+
+.nn-profile-chart{
+  display:grid;
+  gap:15px;
+  padding:22px;
+  background:rgba(27,56,47,.74);
+  border:1px solid var(--border);
+  border-radius:20px;
+}
+
+.nn-profile-row{
+  display:grid;
+  grid-template-columns:245px minmax(360px,1fr) 125px;
+  gap:20px;
+  align-items:center;
+  padding:14px 12px;
+  border-radius:13px;
+  transition:background .2s ease;
+}
+
+.nn-profile-row:hover{
+  background:rgba(183,227,143,.035);
+}
+
+.nn-profile-label strong{
+  display:block;
+  color:var(--text);
+  font-size:1.08rem;
+}
+
+.nn-profile-label span{
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  font-size:.86rem;
+}
+
+.nn-stacked-bar{
+  display:flex;
+  width:100%;
+  height:42px;
+  overflow:hidden;
+  border-radius:8px;
+  background:#0b1c16;
+  border:1px solid rgba(183,227,143,.12);
+}
+
+.nn-stacked-bar .seg{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  color:#eef6f1;
+  font-weight:850;
+  font-size:.9rem;
+}
+
+.nn-stacked-bar .reestructura{
+  color:#10251e;
+}
+
+.nn-stacked-bar .seg.small span{
+  display:none;
+}
+
+.nn-support-total{
+  display:flex;
+  flex-direction:column;
+}
+
+.nn-support-total strong{
+  color:var(--primary2);
+  font-size:1.7rem;
+  line-height:1;
+}
+
+.nn-support-total span{
+  margin-top:4px;
+  color:var(--muted);
+  font-size:.86rem;
+}
+
+.nn-footnote{
+  margin:20px 0 0;
+  color:var(--muted);
+  font-size:.86rem;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:900px){
+
+  .nn-support-cards{
+    grid-template-columns:1fr;
+  }
+
+  .nn-profile-row{
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+
+  .nn-support-total{
+    flex-direction:row;
+    align-items:baseline;
+    gap:7px;
+  }
+
+  .nn-stacked-bar{
+    height:40px;
+  }
+
+}
+
+@media(max-width:620px){
+
+  .nn-story-hero{
+    padding:52px 0 48px;
+  }
+
+  .nn-light-block,
+  .nn-profile-block{
+    padding:48px 0;
+  }
+
+  .nn-light-title{
+    font-size:2rem;
+  }
+
+  .nn-story-hero p,
+  .nn-model-explanation{
+    font-size:.96rem;
+  }
+
+  .nn-legend{
+    gap:12px;
+    font-size:.78rem;
+  }
+
+  .nn-profile-chart{
+    padding:14px;
+  }
+
+  .nn-stacked-bar{
+    height:36px;
+  }
+
+  .nn-stacked-bar .seg{
+    font-size:.75rem;
+  }
+
+}
+
+
+/* =========================================================
+   TEMA PROTO · MORADO / LILA CLARO
+   ========================================================= */
+
+:root{
+  --bg:#faf8ff;
+  --bg2:#f4efff;
+  --card:#ffffff;
+  --card2:#f7f3ff;
+  --border:#d9cff2;
+
+  --text:#26223f;
+  --muted:#706a84;
+
+  --primary:#7c4ce5;
+  --primary2:#9a78ee;
+
+  --green:#72bd83;
+  --amber:#d8b15f;
+  --red:#df8d97;
+  --blue:#809fe8;
+}
+
+
+/* ---------- BASE ---------- */
+
+body{
+  background:
+    radial-gradient(circle at 88% 8%,rgba(154,120,238,.10),transparent 28%),
+    linear-gradient(180deg,#fcfbff 0%,#f8f5ff 100%);
+  color:var(--text);
+}
+
+::selection{
+  background:#d8c8ff;
+  color:#251d42;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.topbar{
+  background:rgba(252,250,255,.94);
+  border-bottom:1px solid rgba(124,76,229,.14);
+  box-shadow:0 4px 18px rgba(70,50,120,.035);
+}
+
+.brand{
+  color:#282242;
+}
+
+.brand-mark{
+  color:white;
+  background:linear-gradient(135deg,#7343dc,#a98bf2);
+  box-shadow:0 7px 18px rgba(124,76,229,.20);
+}
+
+nav a{
+  color:#4c4663;
+}
+
+nav a:hover{
+  color:#7145d4;
+}
+
+.nav-cta{
+  background:linear-gradient(135deg,#7343dc,#936be9);
+  color:white!important;
+  box-shadow:0 8px 20px rgba(124,76,229,.18);
+}
+
+.menu-btn{
+  color:#342d53;
+}
+
+
+/* ---------- HERO ---------- */
+
+.hero{
+  background:
+    radial-gradient(circle at 84% 18%,rgba(170,143,239,.24),transparent 31%),
+    radial-gradient(circle at 12% 16%,rgba(218,204,255,.50),transparent 30%),
+    linear-gradient(180deg,#fbf9ff 0%,#f4efff 100%);
+}
+
+.eyebrow{
+  color:#7450ce;
+}
+
+h1,h2,h3{
+  color:#292442;
+}
+
+.hero-copy,
+.section-heading p,
+.card p,
+.callout p{
+  color:var(--muted);
+}
+
+.btn.primary{
+  color:white;
+  background:linear-gradient(135deg,#7343dc,#936be9);
+  box-shadow:0 9px 22px rgba(124,76,229,.18);
+}
+
+.btn.secondary{
+  color:#5f43a8;
+  background:#ffffff;
+  border:1px solid #cab9ef;
+}
+
+.btn.secondary:hover{
+  border-color:#9875e7;
+  background:#f8f4ff;
+}
+
+.status-pill{
+  color:#605978;
+  background:rgba(255,255,255,.78);
+  border-color:#d8cdf1;
+}
+
+
+/* ---------- SECCIONES / TARJETAS ---------- */
+
+.section.alt{
+  background:#f4efff;
+}
+
+.card,
+.metric-card,
+.resource,
+.step,
+.hero-card,
+.callout{
+  background:#ffffff;
+  border-color:#ddd3f3;
+  box-shadow:0 12px 34px rgba(67,47,110,.055);
+}
+
+.card:hover,
+.metric-card:hover,
+.resource:hover{
+  border-color:#bba6ec;
+  box-shadow:0 17px 40px rgba(83,58,139,.10);
+}
+
+.icon,
+.module-num,
+.metric-card strong{
+  color:#7249d2;
+}
+
+.metric-card span,
+.metric-card small,
+.resource span,
+.step p{
+  color:#746d86;
+}
+
+.step>span{
+  color:#6d44c8;
+  background:#eee6ff;
+}
+
+.comparison{
+  background:#f3edff;
+  border-color:#cdbcf1;
+}
+
+.comparison-highlight{
+  background:#ffffff;
+  border:1px solid #e1d8f3;
+}
+
+.comparison-highlight strong{
+  color:#7047d0;
+}
+
+.callout-section{
+  background:
+    radial-gradient(circle at 82% 16%,rgba(154,120,238,.12),transparent 28%),
+    linear-gradient(120deg,#f4efff,#faf8ff);
+}
+
+.callout{
+  background:rgba(255,255,255,.90);
+  border-color:#d4c7ef;
+}
+
+.note{
+  color:#5f5872;
+  background:#f1ebff;
+  border-color:#d4c4f5;
+}
+
+code{
+  color:#7049ce;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer{
+  background:#eee8fa;
+  border-top:1px solid #d9cff1;
+}
+
+.footer-grid p,
+.footer-grid span{
+  color:#716a82;
+}
+
+.footer-grid b,
+.footer-grid strong{
+  color:#302a49;
+}
+
+
+/* =========================================================
+   TORNEO DE ALGORITMOS · TEMA CLARO
+   ========================================================= */
+
+.torneo-section{
+  background:
+    radial-gradient(circle at 88% 12%,rgba(154,120,238,.12),transparent 28%),
+    linear-gradient(180deg,#faf8ff 0%,#f3effd 100%);
+}
+
+.torneo-highlight,
+.torneo-panel,
+.torneo-visual-card,
+.shap-block{
+  background:#ffffff;
+  border-color:#d9cff2;
+  box-shadow:0 12px 30px rgba(70,48,120,.055);
+}
+
+.torneo-highlight h3,
+.torneo-panel h3,
+.torneo-visual-card h3,
+.shap-block h3{
+  color:#30284b;
+}
+
+.torneo-highlight p,
+.visual-copy p,
+.insight p,
+.shap-copy p{
+  color:#726b83;
+}
+
+.torneo-highlight strong{
+  color:#7347d3;
+}
+
+.torneo-kicker{
+  color:#7651cd;
+}
+
+.torneo-chip{
+  color:white;
+  background:#7c4ce5;
+}
+
+.table-wrap{
+  border-color:#ded4f3;
+}
+
+.torneo-table th{
+  color:#4a3b70;
+  background:#eee8fb;
+}
+
+.torneo-table td{
+  color:#4e4860;
+}
+
+.torneo-table tbody tr:hover{
+  background:#f8f5ff;
+}
+
+.torneo-table .winner-row{
+  background:#f1ebff;
+}
+
+.winner-badge{
+  color:white;
+  background:#7c4ce5;
+}
+
+.insight{
+  background:#f7f3ff;
+  border-color:#e1d7f5;
+}
+
+.insight span{
+  color:white;
+  background:#7c4ce5;
+}
+
+.shap-note{
+  color:#665a3c;
+  background:#fff7df;
+  border-color:#ead9a6;
+}
+
+
+/* =========================================================
+   RED NEURONAL · TEMA CLARO MORADO
+   ========================================================= */
+
+.nn-story-section{
+  background:
+    radial-gradient(circle at 90% 8%,rgba(154,120,238,.10),transparent 28%),
+    #faf8ff;
+  color:var(--text);
+}
+
+.nn-story-hero{
+  background:
+    radial-gradient(circle at 85% 18%,rgba(179,153,241,.18),transparent 34%),
+    linear-gradient(180deg,#f4efff 0%,#faf8ff 100%);
+  border-top:1px solid #e0d6f4;
+  border-bottom:1px solid #e0d6f4;
+}
+
+.nn-story-eyebrow,
+.nn-blue-eyebrow{
+  color:#7047ce;
+}
+
+.nn-story-hero h2,
+.nn-light-title{
+  color:#292442;
+}
+
+.nn-story-hero p,
+.nn-model-explanation,
+.nn-profile-label span,
+.nn-legend,
+.nn-footnote{
+  color:#716a83;
+}
+
+.nn-light-block,
+.nn-profile-block{
+  background:transparent;
+  color:#292442;
+}
+
+.nn-profile-block{
+  border-top:1px solid #e2d9f4;
+}
+
+.nn-support-card{
+  background:#ffffff;
+  border-color:#ddd3f2;
+  box-shadow:0 11px 30px rgba(67,47,110,.055);
+}
+
+.nn-support-card:hover{
+  border-color:#bca9eb;
+}
+
+.nn-support-card.nn-follow::before{
+  background:#b9addc;
+}
+
+.nn-support-card.nn-partial::before{
+  background:#9a78e6;
+}
+
+.nn-support-card.nn-restructure::before{
+  background:#6241b8;
+}
+
+.nn-support-card h4{
+  color:#30294a;
+}
+
+.nn-support-card p{
+  color:#716a83;
+}
+
+.nn-model-explanation{
+  color:#615a73;
+  background:#f3edff;
+  border-color:#dacdf3;
+}
+
+.nn-profile-chart{
+  background:#ffffff;
+  border-color:#ddd3f2;
+  box-shadow:0 11px 30px rgba(67,47,110,.045);
+}
+
+.nn-profile-row:hover{
+  background:#faf7ff;
+}
+
+.nn-profile-label strong{
+  color:#30294a;
+}
+
+.nn-stacked-bar{
+  background:#eeeaf5;
+  border-color:#e2d9f2;
+}
+
+.nn-legend-color.seguimiento,
+.nn-stacked-bar .seguimiento{
+  background:#c5b9e8;
+}
+
+.nn-legend-color.parcial,
+.nn-stacked-bar .parcial{
+  background:#9a78e5;
+}
+
+.nn-legend-color.reestructura,
+.nn-stacked-bar .reestructura{
+  background:#5e3db3;
+}
+
+.nn-stacked-bar .seguimiento{
+  color:#30294a;
+}
+
+.nn-stacked-bar .parcial,
+.nn-stacked-bar .reestructura{
+  color:white;
+}
+
+.nn-support-total strong{
+  color:#7047d0;
+}
+
+
+/* =========================================================
+   CHATBOT BRÚJULA
+   ========================================================= */
+
+.chatbot-float{
+  color:white;
+  background:linear-gradient(135deg,#7650d8,#9a78e8);
+  border-color:#bda9ec;
+  box-shadow:
+    0 14px 35px rgba(88,57,156,.24),
+    0 0 0 1px rgba(124,76,229,.06);
+}
+
+.chatbot-float:hover{
+  box-shadow:
+    0 18px 42px rgba(88,57,156,.30),
+    0 0 28px rgba(124,76,229,.13);
+}
+
+.chatbot-icon-wrap{
+  color:#7047d0;
+  background:#ffffff;
+}
+
+.chatbot-copy small{
+  color:#eee8ff;
+}
+
+.chatbot-pulse{
+  border-color:rgba(154,120,232,.50);
+}
+
+@keyframes chatbotPulse{
+  0%{opacity:.60;transform:scale(1)}
+  70%,100%{opacity:0;transform:scale(1.12)}
+}
+
+
+/* ---------- Responsive menu ---------- */
+
+@media(max-width:900px){
+  nav{
+    background:#fbf9ff;
+    border-color:#ddd3f2;
+    box-shadow:0 12px 28px rgba(67,47,110,.08);
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#inicio"><span class="brand-mark">P</span><span>PROTO</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <nav id="navMenu">
+      <a href="#proyecto">Proyecto</a>
+      <a href="#torneo">Torneo de algoritmos</a>
+      <a href="#red-neuronal">Red neuronal</a>
+      <a href="#modelo">Modelo</a>
+      <a class="nav-cta" href="http://127.0.0.1:8050" target="_blank" rel="noopener">Abrir Dash</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">ANÁLISIS PREDICTIVO · CDMX · 2026</span>
+      <h1>Vulnerabilidad socioeconómica con contexto crediticio</h1>
+      <p class="hero-copy">
+        Plataforma que integra un modelo Random Forest, contexto histórico de crédito a la vivienda,
+        análisis territorial, alertas automáticas y escenarios hipotéticos para apoyar la toma de decisiones.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="http://127.0.0.1:8050" target="_blank" rel="noopener">Abrir dashboard</a>
+        <a class="btn secondary" href="#modelo">Ver resultados</a>
+      </div>
+      <div class="status-row">
+        <div class="status-pill"><span class="dot green"></span>Modelo final</div>
+        <div class="status-pill"><span class="dot blue"></span>Umbral 0.26</div>
+        <div class="status-pill"><span class="dot amber"></span>Test 2026</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="proyecto" class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">OBJETIVO</span>
+      <h2>¿Qué resuelve el proyecto?</h2>
+      <p>
+        Identifica patrones asociados con vulnerabilidad socioeconómica y los combina con información contextual
+        del crédito a la vivienda para ofrecer una visión predictiva, territorial y explicable.
+      </p>
+    </div>
+    <div class="cards three">
+      <article class="card"><div class="icon">◉</div><h3>Predicción</h3><p>Estima la probabilidad de vulnerabilidad mediante Random Forest y contexto crediticio.</p></article>
+      <article class="card"><div class="icon">⌖</div><h3>Análisis territorial</h3><p>Visualiza vulnerabilidad predicha por alcaldía mediante un mapa interactivo de CDMX.</p></article>
+      <article class="card"><div class="icon">⚑</div><h3>Apoyo a decisiones</h3><p>Genera alertas, rankings, análisis de equidad y escenarios hipotéticos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="modelo" class="section alt">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">MODELO DEFINITIVO</span>
+      <h2>Resultados finales</h2>
+      <p>Evaluación final sobre 2026, conservando 2025 para validación y selección del umbral.</p>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card"><span>Accuracy</span><strong>0.7281</strong><small>Exactitud global</small></div>
+      <div class="metric-card"><span>Balanced Accuracy</span><strong>0.6941</strong><small>Equilibrio por clase</small></div>
+      <div class="metric-card"><span>Precision</span><strong>0.3318</strong><small>Precisión en positivos</small></div>
+      <div class="metric-card"><span>Recall</span><strong>0.6434</strong><small>Detección de vulnerables</small></div>
+      <div class="metric-card"><span>F1</span><strong>0.4378</strong><small>Balance Precision/Recall</small></div>
+      <div class="metric-card"><span>ROC-AUC</span><strong>0.7504</strong><small>Capacidad de discriminación</small></div>
+      <div class="metric-card"><span>PR-AUC</span><strong>0.3769</strong><small>Desempeño en clase positiva</small></div>
+      <div class="metric-card"><span>FPR</span><strong>0.2552</strong><small>Falsos positivos</small></div>
+    </div>
+
+    <div class="comparison">
+      <div>
+        <h3>Validación A/B</h3>
+        <p>El modelo con contexto crediticio superó al modelo sin contexto en Balanced Accuracy, Precision, Recall, F1, F0.5, ROC-AUC y PR-AUC.</p>
+      </div>
+      <div class="comparison-highlight">
+        <span>Recall</span>
+        <strong>0.5754 → 0.6434</strong>
+        <small>Mejora con contexto crediticio</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="torneo" class="section torneo-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">TORNEO DE ALGORITMOS · HPC</span>
+
+      <h2>
+        Comparación de rendimiento,<br>
+        velocidad y escalabilidad
+      </h2>
+
+      <p>
+        Se compararon cinco configuraciones de Machine Learning para medir no solo su capacidad predictiva,
+        sino también su costo computacional. El torneo evalúa AUC-ROC, Recall, F1-Score, tiempo de entrenamiento,
+        velocidad de inferencia, uso de memoria y speedup frente a la ejecución secuencial.
+      </p>
+    </div>
+
+    <div class="torneo-highlights">
+
+      <article class="torneo-highlight">
+        <span class="torneo-kicker">🏆 GANADOR PREDICTIVO</span>
+
+        <h3>HistGradientBoosting HPC</h3>
+
+        <strong>AUC-ROC 0.8890</strong>
+
+        <p>
+          También obtuvo el mejor F1-Score del torneo:
+          <b>0.5200</b>.
+        </p>
+      </article>
+
+      <article class="torneo-highlight">
+        <span class="torneo-kicker">⚡ ACELERACIÓN HPC</span>
+
+        <h3>Random Forest paralelo</h3>
+
+        <strong>3.01× speedup</strong>
+
+        <p>
+          El entrenamiento bajó de
+          <b>7.627 s</b>
+          a
+          <b>2.532 s</b>.
+        </p>
+      </article>
+
+      <article class="torneo-highlight">
+        <span class="torneo-kicker">🚀 MAYOR THROUGHPUT</span>
+
+        <h3>Logistic Regression</h3>
+
+        <strong>2,444,164</strong>
+
+        <p>
+          Registros evaluados por segundo durante la inferencia.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<section id="red-neuronal" class="section nn-story-section">
+
+  <!-- =====================================================
+       1. PORTADA DE LA RED NEURONAL
+       ===================================================== -->
+  <div class="nn-story-hero">
+    <div class="container">
+
+      <span class="nn-story-eyebrow">
+        CRÉDITOS DE VIVIENDA · CDMX 2013–2026
+      </span>
+
+      <h2>
+        ¿Quién necesita apoyo para
+        <br>
+        pagar su vivienda?
+      </h2>
+
+      <p>
+        Un modelo de inteligencia artificial que recomienda qué apoyo necesita cada crédito,
+        y a quién y dónde ayudar primero.
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       2. QUÉ HACE EL MODELO
+       ===================================================== -->
+  <div class="nn-light-block">
+    <div class="container">
+
+      <span class="nn-blue-eyebrow">
+        QUÉ HACE EL MODELO
+      </span>
+
+      <h3 class="nn-light-title">
+        Revisa cada crédito y recomienda uno de tres niveles de apoyo
+      </h3>
+
+
+      <div class="nn-support-cards">
+
+        <article class="nn-support-card nn-follow">
+          <h4>Seguimiento</h4>
+          <p>
+            Puede pagar sin ayuda.
+            El crédito solo se vigila.
+          </p>
+        </article>
+
+
+        <article class="nn-support-card nn-partial">
+          <h4>Apoyo parcial</h4>
+          <p>
+            Necesita un alivio en sus pagos para no caer en impago.
+          </p>
+        </article>
+
+
+        <article class="nn-support-card nn-restructure">
+          <h4>Reestructuración</h4>
+          <p>
+            La deuda ya no es pagable en sus condiciones actuales.
+          </p>
+        </article>
+
+      </div>
+
+
+      <p class="nn-model-explanation">
+        Para decidir analiza cuánto se debe, cuánto se gana, qué parte del ingreso se va en el
+        pago y el perfil laboral de cada persona.
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       3. QUIÉN NECESITA MÁS APOYO
+       ===================================================== -->
+  <div class="nn-profile-block">
+    <div class="container">
+
+      <span class="nn-blue-eyebrow">
+        QUIÉN NECESITA MÁS APOYO
+      </span>
+
+      <h3 class="nn-light-title nn-profile-title">
+        Casi 6 de cada 10 créditos de trabajadores informales necesitan apoyo
+      </h3>
+
+
+      <!-- LEYENDA -->
+      <div class="nn-legend">
+        <div>
+          <span class="nn-legend-color seguimiento"></span>
+          Seguimiento
+        </div>
+
+        <div>
+          <span class="nn-legend-color parcial"></span>
+          Apoyo parcial
+        </div>
+
+        <div>
+          <span class="nn-legend-color reestructura"></span>
+          Reestructuración
+        </div>
+      </div>
+
+
+      <!-- FILAS -->
+      <div class="nn-profile-chart">
+
+        <!-- INFORMAL -->
+        <div class="nn-profile-row">
+
+          <div class="nn-profile-label">
+            <strong>Informal</strong>
+            <span>148,962 créditos</span>
+          </div>
+
+          <div class="nn-stacked-bar">
+            <div class="seg seguimiento" style="width:42%">
+              <span>42%</span>
+            </div>
+
+            <div class="seg parcial" style="width:41%">
+              <span>41%</span>
+            </div>
+
+            <div class="seg reestructura" style="width:17%">
+              <span>17%</span>
+            </div>
+          </div>
+
+          <div class="nn-support-total">
+            <strong>58%</strong>
+            <span>con apoyo</span>
+          </div>
+
+        </div>
+
+
+        <!-- JUBILADO -->
+        <div class="nn-profile-row">
+
+          <div class="nn-profile-label">
+            <strong>Jubilado</strong>
+            <span>29,520 créditos</span>
+          </div>
+
+          <div class="nn-stacked-bar">
+            <div class="seg seguimiento" style="width:63%">
+              <span>63%</span>
+            </div>
+
+            <div class="seg parcial" style="width:34%">
+              <span>34%</span>
+            </div>
+
+            <div class="seg reestructura small" style="width:3%"></div>
+          </div>
+
+          <div class="nn-support-total">
+            <strong>37%</strong>
+            <span>con apoyo</span>
+          </div>
+
+        </div>
+
+
+        <!-- FORMAL PRIVADO -->
+        <div class="nn-profile-row">
+
+          <div class="nn-profile-label">
+            <strong>Formal privado</strong>
+            <span>Infonavit · 316,282 créditos</span>
+          </div>
+
+          <div class="nn-stacked-bar">
+            <div class="seg seguimiento" style="width:78%">
+              <span>78%</span>
+            </div>
+
+            <div class="seg parcial" style="width:21%">
+              <span>21%</span>
+            </div>
+
+            <div class="seg reestructura small" style="width:1%"></div>
+          </div>
+
+          <div class="nn-support-total">
+            <strong>22%</strong>
+            <span>con apoyo</span>
+          </div>
+
+        </div>
+
+
+        <!-- FORMAL PÚBLICO -->
+        <div class="nn-profile-row">
+
+          <div class="nn-profile-label">
+            <strong>Formal público</strong>
+            <span>Fovissste · 120,857 créditos</span>
+          </div>
+
+          <div class="nn-stacked-bar">
+            <div class="seg seguimiento" style="width:95%">
+              <span>95%</span>
+            </div>
+
+            <div class="seg parcial" style="width:5%"></div>
+          </div>
+
+          <div class="nn-support-total">
+            <strong>5%</strong>
+            <span>con apoyo</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <p class="nn-footnote">
+        Los segmentos sin cifra son menores a 5%.
+      </p>
+
+    </div>
+  </div>
+
+</section>
+
+<section class="section callout-section">
+  <div class="container">
+    <div class="callout">
+      <div>
+        <span class="eyebrow">PROTO EN EJECUCIÓN</span>
+        <h2>Accede al dashboard interactivo</h2>
+        <p>Durante el desarrollo local, el Dash se ejecuta en <code>127.0.0.1:8050</code>. Cuando se publique, solo cambiaremos este enlace por la URL pública.</p>
+      </div>
+      <a class="btn primary" href="http://127.0.0.1:8050" target="_blank" rel="noopener">Abrir dashboard</a>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">RECURSOS DEL PROYECTO</span>
+      <h2>Archivos necesarios para el PROTO</h2>
+      <p>Este inventario te sirve para preparar la carpeta final antes de publicar o entregar el proyecto.</p>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource"><b>dashboard.py</b><span>Aplicación Dash principal</span></div>
+      <div class="resource"><b>modelo_vulnerabilidad_FINAL.joblib</b><span>Modelo y umbral definitivo</span></div>
+      <div class="resource"><b>predicciones_finales_2026.csv</b><span>Resultados del test final</span></div>
+      <div class="resource"><b>base_contextual_credito_vivienda_2022_2025.xlsx</b><span>Indicadores históricos</span></div>
+      <div class="resource"><b>base_maestra_contexto_credito_vivienda_CDMX_2022_2026.csv</b><span>Base integrada</span></div>
+      <div class="resource"><b>alcaldias_cdmx.geojson</b><span>Límites territoriales del mapa</span></div>
+      <div class="resource"><b>requirements.txt</b><span>Dependencias para despliegue</span></div>
+      <div class="resource"><b>README.md</b><span>Documentación técnica</span></div>
+    </div>
+
+    <div class="note">
+      <strong>Importante:</strong> esta página es el portal del proyecto y el dashboard sigue siendo una aplicación Python separada.
+      Cuando publiquemos ambos, conectaremos el botón “Abrir dashboard” con la URL pública.
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div><strong>PROTO</strong><p>Vulnerabilidad socioeconómica y contexto crediticio · CDMX</p></div>
+    <div><span>Modelo final</span><b>Random Forest · Umbral 0.26</b></div>
+    <div><span>Evaluación</span><b>Test final 2026</b></div>
+  </div>
+</footer>
+
+
+<!-- BOTÓN FLOTANTE PARA ABRIR EL CHATBOT -->
+<a class="chatbot-float" href="https://ivanmtz1512.github.io/brujula-uma/" target="_blank" rel="noopener" aria-label="Abrir asistente virtual Brújula" title="Abrir asistente virtual Brújula">
+  <span class="chatbot-pulse" aria-hidden="true"></span>
+  <span class="chatbot-icon-wrap" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+      <path d="M8 9h8"></path>
+      <path d="M8 13h5"></path>
+    </svg>
+  </span>
+  <span class="chatbot-copy">
+    <strong>Brújula IA</strong>
+    <small>Asistente del proyecto</small>
+  </span>
+</a>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navMenu=document.getElementById("navMenu");
+menuBtn?.addEventListener("click",()=>navMenu.classList.toggle("open"));
+document.querySelectorAll("#navMenu a").forEach(link=>link.addEventListener("click",()=>navMenu.classList.remove("open")));
+</script>
+</body>
+</html>
