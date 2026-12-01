@@ -39,8 +39,20 @@ from sklearn.metrics import (
 BASE_DIR = Path(__file__).resolve().parent
 CARPETA_MODELO = BASE_DIR / "optimizacion_umbral_contexto"
 
-ARCHIVO_MODELO = CARPETA_MODELO / "modelo_vulnerabilidad_FINAL.joblib"
-ARCHIVO_PREDICCIONES = CARPETA_MODELO / "predicciones_finales_2026.csv"
+# Railway/GitHub: aceptar archivos tanto dentro de la carpeta original
+# como directamente en la raíz del repositorio.
+candidatos_modelo = [
+    CARPETA_MODELO / "modelo_vulnerabilidad_FINAL.joblib",
+    BASE_DIR / "modelo_vulnerabilidad_FINAL.joblib",
+]
+candidatos_predicciones = [
+    CARPETA_MODELO / "predicciones_finales_2026.csv",
+    BASE_DIR / "predicciones_finales_2026.csv",
+]
+
+ARCHIVO_MODELO = next((p for p in candidatos_modelo if p.exists()), candidatos_modelo[0])
+ARCHIVO_PREDICCIONES = next((p for p in candidatos_predicciones if p.exists()), candidatos_predicciones[0])
+
 ARCHIVO_CONTEXTO = BASE_DIR / "base_contextual_credito_vivienda_2022_2025.xlsx"
 ARCHIVO_BASE = BASE_DIR / "base_maestra_contexto_credito_vivienda_CDMX_2022_2026.csv"
 ARCHIVO_GEOJSON = BASE_DIR / "alcaldias_cdmx.geojson"
